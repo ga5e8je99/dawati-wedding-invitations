@@ -1,0 +1,28 @@
+<!doctype html><html lang=ar dir=rtl><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>دعوة زفاف</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel=stylesheet>
+<link rel=stylesheet href=assets/style.css><link rel=stylesheet href=assets/invite.css></head><body class=inv>
+<button class=mus id=mus>الموسيقى: متوقفة</button>
+<audio id=aud loop preload=none><!-- ضع ملف الموسيقى هنا: <source src="assets/music.mp3"> --></audio>
+<div id=wrap><div id=view></div></div>
+<div class=sheet id=sh><form id=fm><h3>تأكيد الحضور</h3><div style="font-size:14px;color:#6b7a70">يصل ردك فوراً للعروسين</div>
+<label>الاسم</label><input type=text id=nm required>
+<label>هل ستحضر؟</label><div class=rad><label><input type=radio name=a value=yes checked><span>سأحضر</span></label><label><input type=radio name=a value=no><span>أعتذر</span></label></div>
+<label>عدد الحضور</label><input type=number id=ct min=1 max=10 value=1>
+<label>تهنئة للعروسين (اختياري)</label><textarea id=ws rows=2></textarea>
+<p style="margin-top:20px;display:flex;gap:10px"><button class=btn type=submit style="flex:1">إرسال الرد</button><button class="btn o" type=button id=cl style="color:#8a6a1f">إغلاق</button></p>
+<div class=thanks id=th><div style="font-size:42px;color:#b8923a">✓</div><h3>شكراً لك، تم تسجيل ردك</h3></div></form></div>
+<script src=assets/invite.js></script><script>
+const g=new URLSearchParams(location.search).get('g')||'عائلة السيد';
+const view=document.getElementById('view');build(view,g);const st=view.querySelector('.stage');
+let start=null,t0=performance.now();
+function loop(now){const pt=(now-t0)/1000;let t=1.5;if(start!==null)t=Math.min(8.2,1.8+(now-start)/1000);fit(view,st,'contain');render(view,t,pt);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+view.addEventListener('click',e=>{if(start===null){start=performance.now();return}
+ if(e.target.closest('.btn2')&&(performance.now()-start)/1000>7.4){open_()}});
+function open_(){document.getElementById('nm').value=g;document.getElementById('sh').classList.add('on');document.getElementById('fm').querySelectorAll('label,input,textarea,p,div:not(.thanks)').forEach(e=>e.style.display='');document.getElementById('th').style.display='none'}
+document.getElementById('cl').onclick=()=>document.getElementById('sh').classList.remove('on');
+document.getElementById('fm').onsubmit=e=>{e.preventDefault();const r=JSON.parse(localStorage.getItem('rsvps')||'[]');
+ r.push({name:document.getElementById('nm').value,status:document.querySelector('[name=a]:checked').value,count:+document.getElementById('ct').value||1,wish:document.getElementById('ws').value,at:Date.now()});localStorage.setItem('rsvps',JSON.stringify(r));
+ [...e.target.children].forEach(c=>c.style.display='none');const th=document.getElementById('th');th.style.display='block';e.target.prepend(th);setTimeout(()=>document.getElementById('sh').classList.remove('on'),2200)};
+const mus=document.getElementById('mus'),aud=document.getElementById('aud');mus.onclick=()=>{if(!aud.querySelector('source')){mus.textContent='ملف الموسيقى غير مضاف بعد';return}if(aud.paused){aud.play();mus.textContent='الموسيقى: تعمل'}else{aud.pause();mus.textContent='الموسيقى: متوقفة'}};
+</script></body></html>
