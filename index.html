@@ -1,26 +1,27 @@
 <!doctype html><html lang=ar dir=rtl><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>دعوتي | دعوات زفاف إلكترونية فاخرة</title>
-<link rel=preconnect href=https://fonts.googleapis.com><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel=stylesheet>
+<link rel=preconnect href=https://fonts.googleapis.com><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel=stylesheet>
 <link rel=stylesheet href=assets/style.css><link rel=stylesheet href=assets/invite.css></head><body>
 <header class=hero><canvas id=dust></canvas>
-<nav><div class="logo gt">دعوتي</div><div class=l><a href=#features>المميزات</a><a href=#how>كيف تعمل</a><a href=dashboard.html>لوحة العروسين</a></div><a class="btn" href=invite.html>جرّب دعوة تجريبية</a></nav>
-<div class=txt><div class=badge>دعوات زفاف إلكترونية فاخرة</div><h1 class=rv>دعوتك هي<br><span class=gt>أول مشهد</span> في فيلم فرحك</h1><p class=rv>مظروف بختم ذهبي، حركة سينمائية، وخريطة وموسيقى، وتأكيد حضور في ثوانٍ. كل ضيف يفتح دعوته باسمه.</p><div class=rv><a class=btn href=invite.html>افتح الدعوة التجريبية</a> &nbsp; <a class="btn o" href=dashboard.html>شاهد لوحة العروسين</a></div></div>
+<nav><div class="logo gt">دعوتي</div><div class=l><a href=#features>المميزات</a><a href=templates.html>القوالب</a><a href=#how>كيف تعمل</a><a href=dashboard.html>لوحة العروسين</a></div><a class="btn" href=invite.html>جرّب دعوة تجريبية</a></nav>
+<div class=txt><div class=badge>دعوات زفاف إلكترونية فاخرة</div><h1 class=rv>دعوتك هي<br><span class=gt>أول مشهد</span> في فيلم فرحك</h1><p class=rv>مظروف بختم ذهبي، حركة سينمائية، وخريطة وموسيقى، وتأكيد حضور في ثوانٍ. كل ضيف يفتح دعوته باسمه.</p><div class=rv><a class=btn href=invite.html>افتح الدعوة التجريبية</a> &nbsp; <a class="btn o" href=templates.html>تصفّح القوالب</a></div></div>
 <div class=phone id=ph><div id=pv style="position:absolute;inset:0"></div></div></header>
 <section id=features><h2 class=rv>كل ما تحتاجه دعوة <span class=gt>فاخرة</span></h2><div class=grid>
 <div class="fc rv"><b>١</b><h3>مظروف وختم متحرك</h3><p>افتتاحية سينمائية تفتح بلمسة، بألوان وخامات تختارها.</p></div>
 <div class="fc rv"><b>٢</b><h3>رابط باسم كل ضيف</h3><p>اسم الضيف على المظروف، وإرسال الرابط عبر واتساب.</p></div>
 <div class="fc rv"><b>٣</b><h3>تأكيد الحضور</h3><p>حضور أو اعتذار وعدد المرافقين وتهنئة للعروسين.</p></div>
 <div class="fc rv"><b>٤</b><h3>لوحة متابعة</h3><p>من أكد ومن اعتذر ومن لم يرد، وعدد الحضور الإجمالي.</p></div></div></section>
+<section id=tp><h2 class=rv>قوالب فاخرة <span class=gt>قابلة للتعديل</span></h2><p class=rv style="color:#a99d7c;margin:-20px 0 30px">٤ تصاميم بحركات مختلفة، غيّر الأسماء والنص والألوان والخط وشاهد النتيجة فوراً.</p><a class=btn href=templates.html>شاهد القوالب</a></section>
 <section id=how class=cta><h2 class=rv>ثلاث خطوات بسيطة</h2><div class=steps>
 <div class="fc rv"><b>١</b><h3>اكتب بياناتكم</h3><p>الأسماء والتاريخ والمكان في محرر بسيط.</p></div>
 <div class="fc rv"><b>٢</b><h3>أضف الضيوف</h3><p>كل ضيف يحصل على رابط خاص به.</p></div>
 <div class="fc rv"><b>٣</b><h3>تابع الردود</h3><p>الردود تصل مباشرة للوحة العروسين.</p></div></div>
-<p style="margin-top:50px"><a class=btn href=invite.html>جرّب الآن</a></p></section>
+<p style="margin-top:50px"><a class=btn href=templates.html>اختر قالبك الآن</a></p></section>
 <footer>دعوتي · نسخة تجريبية · كل الأسماء والبيانات في الموقع وهمية</footer>
-<script src=assets/invite.js></script><script>
+<script src=assets/templates.js></script><script src=assets/invite.js></script><script>
 const pv=document.getElementById('pv'),ph=document.getElementById('ph');build(pv,'عائلة السيد',DEF);
 const st=pv.querySelector('.stage');let t0=performance.now();
 // cycle: idle 0-1.2s then play; loop every 11s
-function loop2(now){const el=(now-t0)/1000,c=el%11;let t=c<1.4?1.5:1.8+(c-1.4);if(t>8.2)t=8.2;fit(ph,st,'cover');render(pv,t,el);requestAnimationFrame(loop2)}
+let cyc=0;function loop2(now){const el=(now-t0)/1000,c=el%11,cn=Math.floor(el/11)%TPL.length;if(cn!==cyc){cyc=cn;build(pv,'عائلة السيد',Object.assign({},DEF,{tpl:TPL[cn].id}))}const stt=pv.firstChild;let t=c<1.4?1.5:1.8+(c-1.4);if(t>8.2)t=8.2;fit(ph,stt,'cover');render(pv,t,el);requestAnimationFrame(loop2)}
 requestAnimationFrame(loop2);
 // dust canvas
 const cv=document.getElementById('dust'),cx=cv.getContext('2d');let P=[];function rs(){cv.width=innerWidth;cv.height=innerHeight;P=Array.from({length:70},(_,i)=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.5,v:.15+Math.random()*.5,s:Math.random()*9}))}rs();addEventListener('resize',rs);

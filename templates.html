@@ -1,0 +1,16 @@
+<!doctype html><html lang=ar dir=rtl><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>القوالب | دعوتي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel=stylesheet>
+<link rel=stylesheet href=assets/style.css><link rel=stylesheet href=assets/invite.css></head><body>
+<div class=dash style="max-width:1250px"><div class=dh><a href=index.html class="logo gt">دعوتي</a><span><a href=dashboard.html style="color:#e3c070">لوحة العروسين</a></span></div>
+<h1 style="font-size:clamp(30px,4vw,48px);text-align:center;margin:20px 0 8px">اختر <span class=gt>قالب</span> دعوتك</h1>
+<p style="text-align:center;color:#a99d7c;margin-bottom:40px">كل قالب بحركة افتتاح مختلفة. اختر واحداً ثم عدّل الأسماء والنص والألوان والخط، وشاهد المعاينة فوراً.</p>
+<div class=tg id=tg></div></div>
+<script src=assets/templates.js></script><script src=assets/invite.js></script><script>
+const tg=document.getElementById('tg'),V=[];
+TPL.forEach(T=>{const d=document.createElement('div');d.className='tc';
+d.innerHTML=`<div class=tph><div class=tpv></div></div><h3>${T.name}</h3><span class=badge style="font-size:13px;margin:4px 0 10px">${T.tag}</span><p>${T.desc}</p><div class=sw>${[T.bg,T.acc,T.card].map(c=>`<i style="background:${c}"></i>`).join('')}<small>${FONTS[T.font][0]}</small></div><div class=ta><a class=btn href="dashboard.html#e" data-use="${T.id}">استخدم وعدّل</a><a class="btn o" href="invite.html?t=${T.id}" target=_blank>معاينة كاملة ↗</a></div>`;
+tg.appendChild(d);const v=d.querySelector('.tpv');build(v,'عائلة السيد',Object.assign({},DEF,{tpl:T.id}));V.push([d.querySelector('.tph'),v,T])});
+document.querySelectorAll('[data-use]').forEach(a=>a.onclick=()=>{const c=cfg();localStorage.setItem('cfg',JSON.stringify({tpl:a.dataset.use,groom:c.groom,bride:c.bride,host:c.host,date:c.date,venue:c.venue}))});
+const t0=performance.now();
+(function l(n){const el=(n-t0)/1000,c=el%11;const t=c<1.4?1.5:Math.min(8.2,1.8+(c-1.4));V.forEach(([ph,v])=>{fit(ph,v.firstChild,'cover');render(v,t,el)});requestAnimationFrame(l)})(t0);
+</script></body></html>

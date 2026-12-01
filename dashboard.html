@@ -1,14 +1,18 @@
 <!doctype html><html lang=ar dir=rtl><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>لوحة العروسين | دعوتي</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel=stylesheet><link rel=stylesheet href=assets/style.css></head><body>
-<div class=dash><div class=dh><a href=index.html class="logo gt">دعوتي</a><span style="color:#a99d7c">لوحة العروسين · أحمد وسارة (بيانات تجريبية)</span></div>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel=stylesheet><link rel=stylesheet href=assets/style.css></head><body>
+<div class=dash><div class=dh><a href=index.html class="logo gt">دعوتي</a><span style="color:#a99d7c"><a href=templates.html style="color:#e3c070;margin-left:14px">القوالب</a>لوحة العروسين · أحمد وسارة (بيانات تجريبية)</span></div>
 <div class=tabs><button class=on data-p=g>الضيوف والردود</button><button data-p=e>تعديل الدعوة</button></div>
 <div class="panel on" id=g><div class=stats id=stats></div>
 <div class=row><input id=gn placeholder="اسم الضيف الجديد"><input id=gc type=number min=1 value=1 style="max-width:110px"><button class=btn id=add>إضافة ضيف</button></div>
 <table><thead><tr><th>الضيف</th><th>العدد</th><th>الحالة</th><th>التهنئة</th><th>رابط الدعوة</th></tr></thead><tbody id=tb></tbody></table>
 <p class=note>الردود من صفحة الدعوة تظهر هنا تلقائياً. في هذه النسخة التجريبية تُحفظ البيانات في متصفحك فقط.</p></div>
-<div class=panel id=e><div class=ed><div><label>اسم العريس</label><input id=f_groom><label>اسم العروسة</label><input id=f_bride><label>نص الدعوة (سطرين)</label><textarea id=f_host rows=3></textarea><label>التاريخ والوقت</label><input id=f_date><label>المكان</label><input id=f_venue><p style="margin-top:20px"><button class=btn id=sv>حفظ ومعاينة</button> &nbsp; <button class="btn o" id=rs>استرجاع الافتراضي</button></p></div>
-<div style="text-align:center"><div style="color:#a99d7c;margin-bottom:10px">معاينة</div><div id=pv style="position:relative;height:560px;aspect-ratio:9/16;margin:auto;border:8px solid #1a1a1a;border-radius:34px;overflow:hidden;box-shadow:0 0 0 2px #b8923a"></div></div></div></div></div>
-<link rel=stylesheet href=assets/invite.css><script src=assets/invite.js></script><script>
+<div class=panel id=e><div class=ed><div><label>القالب</label><div class=chips id=chips></div>
+<label>اسم العريس</label><input id=f_groom><label>اسم العروسة</label><input id=f_bride><label>نص الدعوة (سطرين)</label><textarea id=f_host rows=3></textarea><label>التاريخ والوقت</label><input id=f_date><label>المكان</label><input id=f_venue>
+<label>الألوان</label><div class=cols><div><input type=color id=c_bg><small class=note>الخلفية</small></div><div><input type=color id=c_acc><small class=note>اللون المميز</small></div><div><input type=color id=c_card><small class=note>الكارت</small></div></div>
+<label>الخط</label><select id=f_font></select>
+<p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class=btn id=op href=invite.html target=_blank>فتح الدعوة كاملة ↗</a><button class="btn o" id=cr type=button>استرجاع ألوان القالب</button><button class="btn o" id=rs type=button>استرجاع الافتراضي</button><span class=saved id=sd>تم الحفظ تلقائياً ✓</span></p></div>
+<div style="text-align:center"><div style="color:#a99d7c;margin-bottom:10px">معاينة مباشرة <button class="btn o" id=rp type=button style="padding:4px 14px;font-size:13px;margin-right:8px">▶ تشغيل الحركة</button></div><div id=pv style="position:relative;height:560px;aspect-ratio:9/16;margin:auto;border:8px solid #1a1a1a;border-radius:34px;overflow:hidden;box-shadow:0 0 0 2px #b8923a"></div></div></div></div></div>
+<link rel=stylesheet href=assets/invite.css><script src=assets/templates.js></script><script src=assets/invite.js></script><script>
 const SEED=[{name:'م. خالد إبراهيم',count:3,status:'yes',wish:'ألف مبروك'},{name:'منى حسن',count:2,status:'yes',wish:''},{name:'عائلة السيد',count:5,status:'wt',wish:''},{name:'د. هبة فاروق',count:1,status:'no',wish:'نعتذر للسفر'},{name:'محمد عادل',count:2,status:'wt',wish:''},{name:'أسرة الشريف',count:4,status:'yes',wish:'بالرفاء والبنين'}];
 const $=i=>document.getElementById(i);
 function guests(){let g=JSON.parse(localStorage.getItem('guests')||'null');if(!g){g=SEED;localStorage.setItem('guests',JSON.stringify(g))}
@@ -19,11 +23,23 @@ function draw(){const g=guests(),c=s=>g.filter(x=>x.status===s),sum=a=>a.reduce(
  const L={yes:'سيحضر',no:'اعتذار',wt:'لم يرد'};
  $('tb').innerHTML=g.map(x=>`<tr><td>${x.name}</td><td>${x.count}</td><td><span class="pill ${x.status}">${L[x.status]}</span></td><td style="color:#a99d7c;font-size:13px">${x.wish||'—'}</td><td><a href="invite.html?g=${encodeURIComponent(x.name)}" target=_blank style="color:#e3c070">فتح الدعوة ↗</a></td></tr>`).join('')}
 $('add').onclick=()=>{const n=$('gn').value.trim();if(!n)return;const g=guests();g.push({name:n,count:+$('gc').value||1,status:'wt',wish:''});localStorage.setItem('guests',JSON.stringify(g));$('gn').value='';draw()};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.panel').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.p).classList.add('on');if(b.dataset.p==='e')prev()});
-const K=['groom','bride','host','date','venue'];
-function load(){const c=cfg();K.forEach(k=>$('f_'+k).value=k==='host'?c[k].replace(/<br>/g,'\n'):c[k])}
-function save(){const c={};K.forEach(k=>c[k]=k==='host'?$('f_'+k).value.replace(/\n/g,'<br>'):$('f_'+k).value);localStorage.setItem('cfg',JSON.stringify(c))}
-let raf;function prev(){const v=$('pv');build(v,'عائلة السيد');const st=v.querySelector('.stage');cancelAnimationFrame(raf);const t0=performance.now();(function l(n){const el=(n-t0)/1000,c=el%11;fit(v,st,'contain');render(v,c<1.2?1.5:Math.min(8.2,1.8+c-1.2),el);raf=requestAnimationFrame(l)})(t0)}
-$('sv').onclick=()=>{save();prev()};$('rs').onclick=()=>{localStorage.removeItem('cfg');load();prev()};
-load();draw();
+
+const K=['groom','bride','host','date','venue'],CK=['bg','acc','card'];
+let C=cfg(),mode='final',tStart=0;
+function store(){localStorage.setItem('cfg',JSON.stringify(C));const e=$('sd');e.classList.add('on');clearTimeout(store.t);store.t=setTimeout(()=>e.classList.remove('on'),1400)}
+function chips(){$('chips').innerHTML=TPL.map(T=>`<button type=button data-t="${T.id}" class="${T.id===C.tpl?'on':''}"><i style="background:${T.acc}"></i>${T.name}</button>`).join('');
+ $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{C.tpl=b.dataset.t;CK.forEach(k=>delete C[k]);delete C.font;fill();store();chips();rebuild(true)})}
+function fill(){const T=tplOf(C.tpl);K.forEach(k=>$('f_'+k).value=k==='host'?String(C[k]).replace(/<br>/g,'\n'):C[k]);CK.forEach(k=>$('c_'+k).value=C[k]||T[k]);$('f_font').value=C.font||T.font}
+$('f_font').innerHTML=Object.entries(FONTS).map(([k,v])=>`<option value=${k}>${v[0]}</option>`).join('');
+K.forEach(k=>$('f_'+k).oninput=()=>{C[k]=k==='host'?$('f_'+k).value.replace(/\n/g,'<br>'):$('f_'+k).value;store();mode='final';rebuild()});
+CK.forEach(k=>$('c_'+k).oninput=()=>{C[k]=$('c_'+k).value;store();mode='final';rebuild()});
+$('f_font').onchange=()=>{C.font=$('f_font').value;store();mode='final';rebuild()};
+$('cr').onclick=()=>{CK.forEach(k=>delete C[k]);delete C.font;fill();store();mode='final';rebuild()};
+$('rs').onclick=()=>{localStorage.removeItem('cfg');C=cfg();fill();chips();rebuild(true);store()};
+$('rp').onclick=()=>{mode='play';tStart=performance.now();rebuild()};
+function rebuild(play){const v=$('pv');build(v,'عائلة السيد',C);if(play){mode='play';tStart=performance.now()}}
+(function l(n){const v=$('pv');if(v.firstChild&&$('e').classList.contains('on')){const st=v.firstChild,el=n/1000;let t=8.2;if(mode==='play'){const d=(n-tStart)/1000;t=d<1?1.5:Math.min(8.2,1.8+d-1);if(d>9)mode='final'}fit(v,st,'contain');render(v,t,el)}requestAnimationFrame(l)})(0);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.panel').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.p).classList.add('on');if(b.dataset.p==='e')rebuild(true)});
+function openE(){document.querySelectorAll('.tabs button,.panel').forEach(x=>x.classList.remove('on'));document.querySelector('[data-p=e]').classList.add('on');$('e').classList.add('on');rebuild(true)}
+fill();chips();rebuild(true);if(location.hash==='#e')openE();draw();
 </script></body></html>

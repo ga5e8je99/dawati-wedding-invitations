@@ -1,5 +1,5 @@
 <!doctype html><html lang=ar dir=rtl><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>دعوة زفاف</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel=stylesheet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel=stylesheet>
 <link rel=stylesheet href=assets/style.css><link rel=stylesheet href=assets/invite.css></head><body class=inv>
 <button class=mus id=mus>الموسيقى: متوقفة</button>
 <audio id=aud loop preload=none><!-- ضع ملف الموسيقى هنا: <source src="assets/music.mp3"> --></audio>
@@ -11,9 +11,9 @@
 <label>تهنئة للعروسين (اختياري)</label><textarea id=ws rows=2></textarea>
 <p style="margin-top:20px;display:flex;gap:10px"><button class=btn type=submit style="flex:1">إرسال الرد</button><button class="btn o" type=button id=cl style="color:#8a6a1f">إغلاق</button></p>
 <div class=thanks id=th><div style="font-size:42px;color:#b8923a">✓</div><h3>شكراً لك، تم تسجيل ردك</h3></div></form></div>
-<script src=assets/invite.js></script><script>
-const g=new URLSearchParams(location.search).get('g')||'عائلة السيد';
-const view=document.getElementById('view');build(view,g);const st=view.querySelector('.stage');
+<script src=assets/templates.js></script><script src=assets/invite.js></script><script>
+const Q=new URLSearchParams(location.search),g=Q.get('g')||'عائلة السيد',C=Q.get('t')?Object.assign({tpl:'emerald'},DEF,{tpl:Q.get('t')}):cfg();
+const view=document.getElementById('view');build(view,g,C);const st=view.querySelector('.stage');
 let start=null,t0=performance.now();
 function loop(now){const pt=(now-t0)/1000;let t=1.5;if(start!==null)t=Math.min(8.2,1.8+(now-start)/1000);fit(view,st,'contain');render(view,t,pt);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
