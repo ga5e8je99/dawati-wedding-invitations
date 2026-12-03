@@ -21,7 +21,7 @@
 const pv=document.getElementById('pv'),ph=document.getElementById('ph');build(pv,'عائلة السيد',DEF);
 const st=pv.querySelector('.stage');let t0=performance.now();
 // cycle: idle 0-1.2s then play; loop every 11s
-let cyc=0;function loop2(now){const el=(now-t0)/1000,c=el%11,cn=Math.floor(el/11)%TPL.length;if(cn!==cyc){cyc=cn;build(pv,'عائلة السيد',Object.assign({},DEF,{tpl:TPL[cn].id}))}const stt=pv.firstChild;let t=c<1.4?1.5:1.8+(c-1.4);if(t>8.2)t=8.2;fit(ph,stt,'cover');render(pv,t,el);requestAnimationFrame(loop2)}
+let cyc=0;function loop2(now){const el=Math.max(0,(now-t0)/1000),c=el%11,cn=Math.floor(el/11)%TPL.length;if(cn!==cyc){cyc=cn;build(pv,'عائلة السيد',Object.assign({},DEF,{tpl:TPL[cn].id}))}const stt=pv.firstChild;let t=c<1.4?1.5:1.8+(c-1.4);if(t>8.2)t=8.2;fit(ph,stt,'cover');render(pv,t,el);requestAnimationFrame(loop2)}
 requestAnimationFrame(loop2);
 // dust canvas
 const cv=document.getElementById('dust'),cx=cv.getContext('2d');let P=[];function rs(){cv.width=innerWidth;cv.height=innerHeight;P=Array.from({length:70},(_,i)=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.5,v:.15+Math.random()*.5,s:Math.random()*9}))}rs();addEventListener('resize',rs);
